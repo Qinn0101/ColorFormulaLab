@@ -1,0 +1,49 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>色彩研习室 · Color Formula Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f0;color:#253733;font:14px system-ui,"Microsoft YaHei",sans-serif}header,nav,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:16px 4%;background:white;border-bottom:1px solid #dddfd9;justify-content:space-between}strong{font-size:18px;letter-spacing:-.6px}strong b{color:#19806d;font-size:25px}button,select,input{font:inherit;color:inherit;border:1px solid #dde2dc;background:white;border-radius:8px;padding:9px;cursor:pointer}button:hover{border-color:#287865}button.active,.primary{background:#205e52;color:white;border-color:transparent}nav button{border:none;padding:10px 16px}main{width:93%;max-width:1460px;margin:22px auto}section{display:grid;grid-template-columns:218px 1fr 232px;gap:14px}aside,article,footer{background:white;border:1px solid #e1e3dd;border-radius:16px;padding:19px;min-width:0}h2{font-size:16px;margin:0 0 17px}small,p{color:#667772;font-size:12px;line-height:1.7}hr{border:none;border-top:1px solid #eceee9;margin:20px 0}input[type=color]{padding:0;width:100%;height:82px;border:none;background:none}input[type=range]{width:100%;padding:0;accent-color:#237560;margin:10px 0 18px}output{float:right;font:13px monospace;color:#267864}#styles,#parts{display:grid;grid-template-columns:1fr 1fr;gap:6px}article{background:#dedfd9;display:flex;flex-direction:column;justify-content:space-between;padding:14px}#stage{display:grid;place-items:center;flex:1}svg{width:100%;height:clamp(310px,45vh,560px)}polygon,path{cursor:crosshair}svg :is(polygon,path):hover,.lit{stroke:white;stroke-width:2px}#steps{justify-content:center;gap:4px}#steps button{font-size:13px}footer{margin-top:14px;justify-content:space-between}#colors{width:100%;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}#colors button{padding:0;overflow:hidden;text-align:left}i{display:block;height:56px}span{display:block;padding:7px;font-size:12px}code{float:right}canvas{width:100%;max-height:37vh;object-fit:contain;cursor:crosshair}#stage.grid{grid-template-columns:1fr 1fr;gap:8px}figure{margin:0;text-align:center;width:100%;font-size:12px}input[type=file]{width:100%;font-size:12px}#message{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#203932;color:white;border-radius:8px;padding:10px;z-index:4}#message:empty,[hidden]{display:none!important}
+@media(max-width:930px){section{grid-template-columns:1fr 1fr}article{grid-area:1/1/2/3}#colors{grid-template-columns:repeat(4,1fr)}nav{gap:2px}nav button{padding:8px}aside{padding:11px}#styles,#parts{grid-template-columns:1fr}header{justify-content:center}main{margin:10px auto}section{gap:6px}article{padding:7px}#steps button{padding:6px}code{float:none;display:block}#colors span{padding:4px}}
+
+#branches,#extra,#pairGrid{display:grid;gap:4px;margin:6px 0 12px;grid-template-columns:repeat(3,1fr)}
+#extra{grid-template-columns:repeat(4,1fr)}
+#pairGrid{grid-template-columns:1fr auto 1fr;align-items:center}
+#board button{font:11px monospace;padding:8px 1px}
+#extra button{font-size:0;height:23px}
+#parts{margin:8px 0}
+#board:not([hidden])~input[type=color]{height:36px}
+@media(min-width:931px){svg{height:clamp(370px,57vh,680px)}}
+@media(max-width:500px){#board button{font-size:10px}#extra button{font-size:0}}
+@media(min-width:931px){section{grid-template-columns:250px 1fr 220px}aside{padding:14px}#parts{grid-template-columns:repeat(3,1fr)}#parts button,#styles button,#branches button{padding:6px 2px}#board button{padding:6px 0}#extra button{height:18px}hr{margin:10px 0}input[type=color]{height:44px}#hint{margin:6px 0}#board~p{margin:5px 0}#pairGrid{margin:5px 0}#title{margin-bottom:8px}}
+#original{width:100%;max-height:32vh;object-fit:contain;cursor:crosshair;background:#eeefeb}
+#groups{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:10px 0}
+#groups button{padding:3px;font-size:11px}#groups i{height:24px;border-radius:4px}
+#photoTools button,#upload button{font-size:12px;padding:6px}
+#stage.compare{grid-template-columns:1fr 1fr;gap:12px}
+#stage canvas{display:block;margin-bottom:5px}
+#stage:not(.grid) canvas{max-height:62vh}
+#stage.grid canvas{max-height:32vh}
+#sample{font:12px monospace}
+@media(max-width:930px){section:has(#upload:not([hidden])){display:flex;flex-direction:column}#original{max-height:220px}#groups{grid-template-columns:repeat(4,1fr)}}
+
+#surfaceGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:10px}
+#surfaceGrid button,#source{font-size:12px;padding:6px 1px}
+#source{margin-left:auto;padding:5px;color:#205e52}
+#surfaceGrid button.active{outline:1px solid #205e52}
+@media(max-width:520px){#surfaceGrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:931px){section:has(#surfaces:not([hidden])) input[type=range]{margin:7px 0 12px}}
+#wheel{width:min(170px,100%);aspect-ratio:1;margin:10px auto;position:relative;border-radius:50%;touch-action:none;cursor:crosshair;user-select:none}
+#core{position:absolute;inset:32%;border:5px solid white;border-radius:50%}
+#wheel b{position:absolute;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 1px #0006;border-radius:50%;color:white;text-shadow:0 1px 3px black;font-size:11px;width:21px;line-height:17px;text-align:center;cursor:grab}
+#theory label{display:block;font-size:12px;margin-top:4px}#theory label b{float:right;color:#205e52}#theory input[type=range]{margin:3px 0 4px}#theory .row button{flex:1;font:12px system-ui}summary{cursor:pointer;margin-top:12px;font-size:13px}
+#stage svg g[transform*="scale(.30)"] polygon{vector-effect:non-scaling-stroke}#pairHeader{display:flex;gap:8px;font-size:12px}#pairHeader label{flex:1}#pairHeader input[type=color]{height:30px}#board #autoEnv,#board #pairReset{padding:5px;flex:1}#board:not([hidden])~#base{display:none}
+</style>
+<header><strong><b>◩</b> Color Formula Lab</strong><nav id=nav></nav><button id=reset>↺ 重置参数</button></header>
+<main><section><aside><h2 id=title></h2><button hidden id=view></button><div id=parts></div><div id=upload hidden><input type=file accept="image/*" id=file><div id=photoTools hidden><p>原图 · 点击取色并选择对应组</p><img id=original alt="本地原图"><div class=row><button id=sample>尚未取色</button><button id=applySample>用于此组</button></div><hr>
+<label>同类色归类 <select id=count><option>3</option><option>4</option><option selected>6</option><option>8</option><option>10</option><option>12</option></select> 组</label>
+<div id=groups></div><div class=row><b id=activeGroup></b><button id=undoGroup>还原此组</button></div></div></div>
+<div id=board><div id=pairHeader><label>物体<input id=objectChip type=color></label><label>环境<input id=environment type=color></label></div><div class=row><button id=autoEnv>环境联动</button><button id=pairReset>恢复 P2</button></div><div id=theory><div id=wheel><div id=core></div><b id=marker0>固</b><b id=marker1>亮</b><b id=marker2>暗</b></div><small>OKLCH · 顺时针 + / 逆时针 −</small><label>固有色<b id="deg0"></b><input type="range" min="0" max="359" id="angle0"></label><label>亮面<b id="deg1"></b><input type="range" min="-180" max="180" id="angle1"></label><label>暗面<b id="deg2"></b><input type="range" min="-180" max="180" id="angle2"></label><div class=row><button id=reverse>反转方向</button><button id=defaultHue>恢复角度</button></div></div><details><summary>六组配色 · 左物体 / 右环境</summary><div id=pairGrid></div><small>过渡色 · 冷 / 暖</small><div id=extra></div></details><hr></div><input type=color id=base value="#cf7959"><input id=hex style="width:100%;font-family:monospace"><p id=info></p><hr><h2>绘画风格</h2><div id=styles></div><p id=hint></p></aside>
+<article><div class=row><button id=gray>灰阶</button><button id=line>结构线</button><button id=compare hidden>原图对比</button><button id=fill hidden>归类填色</button><button id=all hidden>四步对照</button><small id=read></small></div><div id=stage></div><small id=stepHint style="text-align:center;margin:8px 0"></small><div class=row id=steps></div></article>
+<aside><div id=surfaces><div class=row><h2 style="margin:0">球体材质</h2><button id=source>用材质原色</button></div><div id=surfaceGrid></div><hr></div><h2 id=controls></h2><div id=sliders></div><small id=note></small></aside></section>
+<footer><h2 style="margin:0">七色配方</h2><small>点击复制 · 双击设为固有色</small><button id=copy>复制整组 HEX</button><div id=colors></div></footer></main><div id=message></div>
+<script src=engine.js></script><script src=samples.js></script><script src=study.js></script><script src=person.js></script><script src=planes.js></script><script src=app.js></script><script src=groups.js></script><script src=wheel.js></script><script src=environment.js></script><script src=photo.js></script></html>
+
+
